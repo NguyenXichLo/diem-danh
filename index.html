@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Điểm danh Chúa Nhật — Nhập</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="attendance">
+  <header class="site-header">
+    <div class="wrap">
+      <h1>🙏 Điểm danh Chúa Nhật</h1>
+      <nav class="nav">
+        <a href="stats.html">📊 Thống kê</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap main">
+    <section class="controls">
+      <div class="date-controls">
+        <label for="attendance-date">Ngày (mặc định: Chủ Nhật gần nhất)</label>
+        <input id="attendance-date" type="date" />
+        <select id="history-dates">
+          <option value="">Chọn ngày đã điểm danh</option>
+        </select>
+        <div class="help">Chọn ngày Chúa Nhật để điểm danh. Mỗi ngày lưu 1 document.</div>
+      </div>
+      <div class="search-controls">
+        <label for="search-input">Tìm kiếm học sinh</label>
+        <input id="search-input" type="text" placeholder="Nhập tên hoặc tên thánh..." />
+      </div>
+      <button id="toggle-columns" class="btn">👁 Hiện/Ẩn cột phụ</button>
+    </section>
+
+    <section class="table-wrap">
+      <table id="attendance-table">
+        <thead>
+          <tr>
+            <th>STT</th>
+            <th class="optional">Tên Thánh</th>
+            <th class="optional">Họ</th>
+            <th>Tên</th>
+            <th colspan="3">⛪ Đi lễ</th>
+            <th colspan="2">📚 Đi học</th>
+            <th>Ghi chú</th>
+          </tr>
+          <tr class="sub">
+            <th></th>
+            <th class="optional"></th>
+            <th class="optional"></th>
+            <th></th>
+            <th class="optional-radio">Sớm</th>
+            <th class="optional-radio">Có mặt</th>
+            <th class="optional-radio">Trễ</th>
+            <th class="optional-radio">Có mặt</th>
+            <th class="optional-radio">Vắng</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="attendance-body"></tbody>
+      </table>
+    </section>
+
+    <section class="actions">
+      <button id="saveBtn" class="btn primary">💾 Lưu điểm danh</button>
+      <button id="clearBtn" class="btn">🧹 Xóa chọn (UI)</button>
+      <button id="deleteBtn" class="btn">🗑 Xóa dữ liệu</button>
+      <div id="msg" class="msg"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">© 2025 Quản lý điểm danh — trắng • vàng • cam pastel</div>
+  </footer>
+
+  <div id="popup">
+    <div class="popup-box">
+      <h3 id="popup-title"></h3>
+      <p id="popup-message"></p>
+      <div id="confirm-table" style="display:none; max-height:200px; overflow-y:auto;"></div>
+      <div id="confirm-buttons" style="margin-top:10px; display:none;">
+        <button id="confirm-save" class="btn primary">Xác nhận</button>
+        <button id="cancel-save" class="btn">Hủy</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
