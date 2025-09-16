@@ -317,6 +317,7 @@ if (document.body.dataset.page === "statistics") {
           mass: { "Sớm":0, "Có mặt":0, "Trễ":0, "Vắng":0 },
           class: { "Có mặt":0, "Vắng":0 },
           note: { "Vắng học có phép":0, "Vắng học không phép":0 },
+          massPercent: { "Sớm": 0, "Có mặt": 0, "Trễ": 0 }, // New field for percentages
           details: []
         };
       });
@@ -343,6 +344,16 @@ if (document.body.dataset.page === "statistics") {
         });
       });
 
+      // Calculate percentages for mass attendance
+      Object.keys(summary).forEach(k => {
+        const totalMass = summary[k].mass["Sớm"] + summary[k].mass["Có mặt"] + summary[k].mass["Trễ"] + summary[k].mass["Vắng"];
+        if (totalMass > 0) {
+          summary[k].massPercent["Sớm"] = ((summary[k].mass["Sớm"] / totalMass) * 100).toFixed(1);
+          summary[k].massPercent["Có mặt"] = ((summary[k].mass["Có mặt"] / totalMass) * 100).toFixed(1);
+          summary[k].massPercent["Trễ"] = ((summary[k].mass["Trễ"] / totalMass) * 100).toFixed(1);
+        }
+      });
+
       summaryBody.innerHTML = "";
       Object.values(summary).forEach(s => {
         const tr = document.createElement("tr");
@@ -358,6 +369,9 @@ if (document.body.dataset.page === "statistics") {
           <td>${s.class["Vắng"]}</td>
           <td>${s.note["Vắng học có phép"]}</td>
           <td>${s.note["Vắng học không phép"]}</td>
+          <td>${s.massPercent["Sớm"]}%</td>
+          <td>${s.massPercent["Có mặt"]}%</td>
+          <td>${s.massPercent["Trễ"]}%</td>
           <td><button class="detail-btn" data-key="${s.stt}">Xem</button></td>
         `;
         summaryBody.appendChild(tr);
@@ -410,9 +424,9 @@ if (document.body.dataset.page === "statistics") {
 
   function exportSummaryCSV(summaryMap){
     const rows = [];
-    rows.push(["STT","Tên Thánh","Họ","Tên","Lễ-Sớm","Lễ-Có mặt","Lễ-Trễ","Học-Có mặt","Học-Vắng","Ghi chú-Có phép","Ghi chú-Không phép"].join(","));
+    rows.push(["STT","Tên Thánh","Họ","Tên","Lễ-Sớm","Lễ-Có mặt","Lễ-Trễ","Học-Có mặt","Học-Vắng","Ghi chú-Có phép","Ghi chú-Không phép","% Sớm","% Có mặt","% Trễ"].join(","));
     qselAll("#summary-body tr").forEach(tr => {
-      const cols = Array.from(tr.querySelectorAll("td")).slice(0,11).map(td => `"${td.innerText.replace(/"/g,'""')}"`);
+      const cols = Array.from(tr.querySelectorAll("td")).slice(0,14).map(td => `"${td.innerText.replace(/"/g,'""')}"`);
       rows.push(cols.join(","));
     });
     const csv = rows.join("\n");
